@@ -28,7 +28,7 @@ scipy>=1.18.1,<2.0
 statsmodels>=0.15.0,<0.16.0
 
 # --- Visualisation ---
-plotly>=7.1.0,<8.0.0
+plotly>=7.2.0,<8.0.0
 
 # --- JSON API (api/main.py) ---
 # Additive HTTP layer over the same src/ functions the Streamlit app uses.
@@ -59,7 +59,7 @@ arch>=9.0.0,<10.0
 torch>=2.15.0,<3.0
 
 # --- Optional production cache (src/cache.py) ---
-redis>=8.1.0,<9.0
+redis>=8.2.0,<9.0
 
 # --- Experiment tracking (scripts/track_forecasts.py) ---
 # Opt-in, local file store (mlruns/) — no tracking server required. Only the
