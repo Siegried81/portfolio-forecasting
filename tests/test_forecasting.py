@@ -243,7 +243,7 @@ def test_ml_regression_forecast_auto_falls_back_to_gradient_boosting_without_xgb
     real_import = builtins.__import__
 
     def _fake_import(name, *args, **kwargs):
-        if name == "xgboost":
+        if name.split(".")[0] == "xgboost":
             raise ImportError("simulated: xgboost not installed")
         return real_import(name, *args, **kwargs)
 
