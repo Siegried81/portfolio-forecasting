@@ -282,7 +282,7 @@ def _get_gradient_boosted_regressor(model_type: str, n_estimators: int) -> Any:
     # real cost here: these fits take milliseconds on one asset's return series.
     if model_type in ("auto", "xgboost"):
         try:
-            from xgboost import XGBRegressor
+            from xgboost.sklearn import XGBRegressor  # 3.5 no longer types it at the top level
         except ImportError:
             if model_type == "xgboost":
                 raise  # explicitly requested but missing
