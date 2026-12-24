@@ -36,6 +36,9 @@ plotly>=7.2.0,<8.0.0
 # the convention above); verified green on fastapi 0.162.7, uvicorn 0.54.0.
 fastapi>=0.166.0,<0.167.0
 uvicorn>=0.56.0,<0.57.0
+# Not imported here: floors on what fastapi and streamlit pull in, their first releases without known CVEs.
+starlette>=1.11.2,<2.0
+python-multipart>=0.0.36,<0.1
 
 # --- LLM ---
 groq>=1.7.0,<2.0.0
@@ -64,9 +67,12 @@ redis>=8.2.0,<9.0
 # --- Experiment tracking (scripts/track_forecasts.py) ---
 # Opt-in, local file store (mlruns/) — no tracking server required. Only the
 # tracking script and its test import it, so the app and API run without it.
-# Verified green on mlflow 3.18.0; ceiling at the next major per the convention
+# Verified green on mlflow 3.19.0; ceiling at the next major per the convention
 # above.
-mlflow>=3.18.1,<4.0.0
+mlflow>=3.19.0,<4.0.0
+# Pulled in by mlflow outside Windows: 27.0.0 fixes its request smuggling CVEs.
+# mlflow accepts gunicorn 27 from 3.19.0 on.
+gunicorn>=27.0.0,<28; platform_system != "Windows"
 
 # --- Tests ---
 pytest>=9.2.0,<10.0.0
