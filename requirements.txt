@@ -12,13 +12,13 @@
 # upgrade is a deliberate, tested commit rather than a surprise.
 
 # --- Core app ---
-streamlit>=1.68.0,<2.0.0
+streamlit>=1.69.0,<2.0.0
 pandas>=3.1.2,<4.0.0
 numpy>=2.5.5,<3.0
 python-dotenv>=1.2.4,<2.0.0
 
 # --- Market data (free) ---
-yfinance>=1.8.0,<2.0.0
+yfinance>=1.9.0,<2.0.0
 
 # --- Finance / optimization ---
 PyPortfolioOpt>=1.6.0,<2.0.0
@@ -28,17 +28,17 @@ scipy>=1.18.1,<2.0
 statsmodels>=0.15.0,<0.16.0
 
 # --- Visualisation ---
-plotly>=7.2.0,<8.0.0
+plotly>=7.3.0,<8.0.0
 
 # --- JSON API (api/main.py) ---
 # Additive HTTP layer over the same src/ functions the Streamlit app uses.
 # Both are 0.x, so the ceiling sits at the next MINOR (the breaking bump under
 # the convention above); verified green on fastapi 0.162.7, uvicorn 0.54.0.
-fastapi>=0.166.0,<0.167.0
-uvicorn>=0.56.0,<0.57.0
+fastapi>=0.168.4,<0.169.0
+uvicorn>=0.58.0,<0.59.0
 # Not imported here: floors on what fastapi and streamlit pull in, their first releases without known CVEs.
 starlette>=1.11.2,<2.0
-python-multipart>=0.0.36,<0.1
+python-multipart>=0.0.37,<0.1
 
 # --- LLM ---
 groq>=1.7.0,<2.0.0
@@ -48,7 +48,7 @@ vaderSentiment>=3.3.2,<4.0.0
 
 # --- ML (rag.py TF-IDF, factor_models.py PCA, forecasting.py ml_regression_forecast) ---
 scikit-learn>=1.10.0,<2.0
-xgboost>=3.4.1,<4.0
+xgboost>=3.5.0,<4.0
 
 # --- Forecasted covariance (src/volatility_forecasting.py) ---
 arch>=9.0.0,<10.0
@@ -59,10 +59,10 @@ arch>=9.0.0,<10.0
 # that are dead weight here, so for a test/CI box install torch from PyTorch's
 # CPU index first and let this line be satisfied by it:
 #   pip install --index-url https://download.pytorch.org/whl/cpu torch
-torch>=2.15.0,<3.0
+torch>=2.16.0,<3.0
 
 # --- Optional production cache (src/cache.py) ---
-redis>=8.2.0,<9.0
+redis>=8.2.1,<9.0
 
 # --- Experiment tracking (scripts/track_forecasts.py) ---
 # Opt-in, local file store (mlruns/) — no tracking server required. Only the
