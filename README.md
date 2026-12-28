@@ -28,12 +28,9 @@ choices and limits: [docs/technical_deep_dive.md](docs/technical_deep_dive.md).
 
 ## Live demo
 
-Both targets are unverified, treat them as likely down. Last time they were checked, Streamlit
-Community Cloud redirected to a login wall and Render returned 503 (its free tier sleeps after
-inactivity, so give it 30 to 60 seconds). Running it yourself is the reliable way:
-
-- Streamlit Community Cloud: `https://portfolio-forecasting-siegried81.streamlit.app/`
-- Render: `https://portfolio-forecasting.onrender.com`
+- App: [Streamlit Community Cloud](https://portfolio-forecasting-siegried81.streamlit.app/). It sleeps when
+  nobody uses it: click the wake-up button and wait about a minute.
+- Docker image: [`siegried/portfolio-forecasting`](https://hub.docker.com/r/siegried/portfolio-forecasting)
 
 ## Setup
 
